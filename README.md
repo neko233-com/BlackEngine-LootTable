@@ -4,7 +4,7 @@
 
 Engine loot/drop table runtime for BlackEngine: weighted entries, seeded RNG, quantity ranges, per-entry pity, guaranteed rolls, JSON config, event results.
 
-Part of the `BlackEngine-*` engine library family. Depends on `wang-json` (`wjson`) for JSON parsing and resource validation.
+Part of the `BlackEngine-*` engine library family. Depends on `wang-json` (`WangJson`) for JSON parsing and resource validation.
 
 ## Features
 
@@ -27,7 +27,7 @@ BlackEngine-LootTable/
 ├── README-CN.md
 ├── src/
 │   ├── Lib.wang          # runtime API (entry)
-│   ├── Resources.wang    # manifest/config validators (wjson)
+│   ├── Resources.wang    # manifest/config validators (WangJson)
 │   └── resources/        # default resources shipped with the library
 │       ├── manifest.json
 │       └── default-*.json / default-*.md
@@ -60,3 +60,9 @@ wang test --native tests/<Suite>.test.wang
 ## License
 
 See `LICENSE`.
+
+## Wang / BlackEngine compatibility
+
+Requires Wang **1.0.11** and declares BlackEngine **>=0.5.0**. Use `wang-toolchain.toml`, `blackengine-module.toml` and the immutable v3 `wang.lock`. Install the exact `WangJson` commit `773cb30ac82968053c8108b3193bffce6f522b84`; do not refresh the lock implicitly.
+
+Actual Mac ARM64 official Wang v1.0.11 (`CWANG=0`): strict ownership check clean; source VM, WBC, native each **4/4** across `LootTable.test.wang`, `Fixture.test.wang`, `Resources.test.wang`. This is focused library verification, not future engine versions or other target qualification.
