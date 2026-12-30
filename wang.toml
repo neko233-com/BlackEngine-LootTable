@@ -1,6 +1,6 @@
 [package]
 name = "blackengine-loottable"
-version = "0.1.0"
+version = "0.1.1"
 entry = "src/Lib.wang"
 description = "Engine loot/drop table runtime for BlackEngine: weighted entries, seeded RNG, quantity ranges, per-entry pity, guaranteed rolls, JSON config, listener events"
 authors = ["Neko"]
